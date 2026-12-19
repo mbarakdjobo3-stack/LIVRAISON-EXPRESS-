@@ -39,3 +39,67 @@ render();
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVRAISON EXPRESS - Lomé</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#FFF7F0}
+header{background:linear-gradient(90deg,#FF5A00,#FF8A00);color:#fff;padding:20px 16px 24px;text-align:center;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.search{padding:14px}
+.search input{width:100%;padding:13px;border-radius:12px;border:1px solid #eee;background:#fff;outline:none}
+.tabs{display:flex;gap:10px;padding:0 14px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#fff;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.tabs button.active{background:#111;color:#fff}
+h2{padding:0 14px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 110px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.card img{width:100%;height:120px;object-fit:cover}
+.card div{padding:11px}
+.badge{font-size:11px;background:#FFF0E6;color:#FF5A00;padding:3px 7px;border-radius:20px;font-weight:bold}
+.card h3{margin:8px 0 2px;font-size:15px}
+.card p{margin:0;color:#777;font-size:12px}
+.price{color:#111!important;font-weight:bold;font-size:14px!important;margin-top:6px!important}
+.card button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#FF5A00;color:#fff;font-weight:bold}
+#cart{position:fixed;bottom:12px;left:12px;right:12px;background:#111;color:#fff;padding:14px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#cart button{background:#FF5A00;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>🛵 LIVRAISON EXPRESS</h1><p>Nourriture & Colis • Lomé • 30-45 min</p></header>
+<div class="search"><input id="s" placeholder="🔍 Rechercher : pizza, attiéké, poulet..." oninput="render()"></div>
+<div class="tabs">
+<button id="b1" class="active" onclick="show('food')">🍔 Nourriture</button>
+<button id="b2" onclick="show('colis')">📦 Colis</button>
+</div>
+<h2 id="titre">🍔 Populaire à Lomé</h2>
+<div class="grid" id="list"></div>
+<div id="cart"><span id="txt">🛒 Panier : 0 - 0 FCFA</span><button onclick="alert('Merci ! Commande reçue, un livreur va te contacter')">Commander</button></div>
+<script>
+let type='food';let cart=[];
+let food=[
+{n:"Pizza Poulet Royale",shop:"Pizza House - Bè",p:5000,i:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",tag:"⭐ 4.8 • 25 min"},
+{n:"Attiéké + Poisson Braisé",shop:"Chez Awa - Agoè",p:3000,i:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500",tag:"⭐ 4.9 • 30 min"},
+{n:"Poulet Bicyclette + Aloko",shop:"Maquis Le Calao - Hédzranawoé",p:3500,i:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=500",tag:"⭐ 4.7 • 35 min"},
+{n:"Burger Double + Frites",shop:"Burger Spot - Baguida",p:4000,i:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",tag:"⭐ 4.6 • 20 min"},
+{n:"Pâte + Sauce Adémè",shop:"Maman Esi - Adidogomé",p:2000,i:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500",tag:"⭐ 4.8 • 30 min"},
+{n:"Chawarma + Boisson",shop:"Chawarma City - Centre Ville",p:2500,i:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500",tag:"⭐ 4.5 • 15 min"}
+];
+let colis=[
+{n:"Petit Colis 0-2kg",shop:"Dans Lomé - Documents",p:1000,i:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500",tag:"⚡ Express"},
+{n:"Colis Moyen 2-10kg",shop:"Dans Lomé - Carton",p:2000,i:"https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=500",tag:"⚡ Express"},
+{n:"Gros Colis 10kg+",shop:"Dans Lomé - Déménagement léger",p:3500,i:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=500",tag:"📦 Sur RDV"},
+{n:"Course au Marché",shop:"On achète pour toi",p:1500,i:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=500",tag:"🛒 + achat"}
+];
+function show(t){type=t;document.getElementById('b1').classList.toggle('active',t=='food');document.getElementById('b2').classList.toggle('active',t=='colis');document.getElementById('titre').innerText=t=='food'?'🍔 Populaire à Lomé':'📦 Livraison de colis à Lomé';render()}
+function render(){let q=document.getElementById('s').value.toLowerCase();let d=(type=='food'?food:colis).filter(x=>(x.n+x.shop).toLowerCase().includes(q));document.getElementById('list').innerHTML=d.map((x,i)=>`<div class="card"><img src="${x.i}"><div><span class="badge">${x.tag}</span><h3>${x.n}</h3><p>${x.shop}</p><p class="price">${x.p} FCFA</p><button onclick="add(${i})">+ Ajouter</button></div></div>`).join('')}
+function add(i){let d=type=='food'?food:colis;cart.push(d[i]);let t=cart.reduce((s,x)=>s+x.p,0);document.getElementById('txt').innerText=`🛒 Panier : ${cart.length} - ${t} FCFA`}
+render();
+</script>
+</body>
+</html>
