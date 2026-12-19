@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVRAISON EXPRESS - Lomé</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f6f6f6}
+header{background:#ff5a00;color:#fff;padding:16px;text-align:center}
+.tabs{display:flex;background:#fff}
+.tabs button{flex:1;padding:14px;border:0;background:#fff;font-weight:bold}
+.tabs button.active{background:#ff5a00;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 12px 100px}
+.card{background:#fff;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:110px;object-fit:cover}
+.card div{padding:10px}
+.card button{width:100%;padding:9px;border:0;border-radius:8px;background:#111;color:#fff}
+#cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between}
+#cart button{background:#ff5a00;color:#fff;border:0;padding:10px 16px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>🛵 LIVRAISON EXPRESS</h1><p>Nourriture & Colis - Lomé</p></header>
+<div class="tabs">
+<button id="b1" class="active" onclick="show('food')">🍔 Nourriture</button>
+<button id="b2" onclick="show('colis')">📦 Colis</button>
+</div>
+<div class="grid" id="list"></div>
+<div id="cart"><span id="txt">Panier : 0 - 0 FCFA</span><button onclick="alert('Commande reçue ! Un livreur va te contacter')">Commander</button></div>
+<script>
+let type='food'; let cart=[];
+let food=[{n:"Pizza Royale",p:4500,i:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400"},{n:"Attiéké Poisson",p:2500,i:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400"},{n:"Burger Double",p:3500,i:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},{n:"Pâte + Sauce",p:1800,i:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400"}];
+let colis=[{n:"Petit Colis 0-2kg",p:1000,i:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400"},{n:"Colis Moyen 2-10kg",p:2000,i:"https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=400"},{n:"Gros Colis 10kg+",p:3500,i:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=400"}];
+function show(t){type=t;document.getElementById('b1').classList.toggle('active',t=='food');document.getElementById('b2').classList.toggle('active',t=='colis');render()}
+function render(){let d=type=='food'?food:colis;document.getElementById('list').innerHTML=d.map((x,i)=>`<div class="card"><img src="${x.i}"><div><b>${x.n}</b><p>${x.p} FCFA</p><button onclick="add(${i})">Ajouter</button></div></div>`).join('')}
+function add(i){let d=type=='food'?food:colis;cart.push(d[i]);let t=cart.reduce((s,x)=>s+x.p,0);document.getElementById('txt').innerText=`Panier : ${cart.length} - ${t} FCFA`}
+render();
+</script>
+</body>
+</html>
